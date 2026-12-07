@@ -1,0 +1,223 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-11-26T14:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "wrk_sanidade_pecuaria",
+      "parentId": null,
+      "name": "Sanidade Pecuária - LP2",
+      "description": "CRUDs de Medicamentos, Protocolos Sanitários e Ocorrências Sanitárias",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_sanidade_base",
+      "parentId": "wrk_sanidade_pecuaria",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8080/api"
+      },
+      "_type": "environment"
+    },
+    {
+      "_id": "fld_medicamentos",
+      "parentId": "wrk_sanidade_pecuaria",
+      "name": "1. Medicamentos",
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_protocolos",
+      "parentId": "wrk_sanidade_pecuaria",
+      "name": "2. Protocolos Sanitários",
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_ocorrencias",
+      "parentId": "wrk_sanidade_pecuaria",
+      "name": "3. Ocorrências Sanitárias",
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_med_post",
+      "parentId": "fld_medicamentos",
+      "name": "Cadastrar Medicamento",
+      "method": "POST",
+      "url": "{{ _.base_url }}/medicamentos",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ivomec Gold\",\n  \"principioAtivo\": \"Ivermectina 3,15%\",\n  \"apresentacao\": \"Frasco 500ml\",\n  \"fabricante\": \"Boehringer Ingelheim\"\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_med_get_all",
+      "parentId": "fld_medicamentos",
+      "name": "Listar Medicamentos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/medicamentos",
+      "_type": "request"
+    },
+    {
+      "_id": "req_med_get_id",
+      "parentId": "fld_medicamentos",
+      "name": "Buscar Medicamento por ID",
+      "method": "GET",
+      "url": "{{ _.base_url }}/medicamentos/1",
+      "_type": "request"
+    },
+    {
+      "_id": "req_med_put",
+      "parentId": "fld_medicamentos",
+      "name": "Atualizar Medicamento",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/medicamentos/1",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ivomec Gold 3,15%\",\n  \"principioAtivo\": \"Ivermectina Concentrada\",\n  \"apresentacao\": \"Frasco 1000ml\",\n  \"fabricante\": \"Boehringer Ingelheim\"\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_med_delete",
+      "parentId": "fld_medicamentos",
+      "name": "Deletar Medicamento",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/medicamentos/1",
+      "_type": "request"
+    },
+    {
+      "_id": "req_prot_post",
+      "parentId": "fld_protocolos",
+      "name": "Cadastrar Protocolo Sanitário",
+      "method": "POST",
+      "url": "{{ _.base_url }}/protocolos",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Vermifugação Estratégica de Outono\",\n  \"descricao\": \"Controle de endoparasitas e ectoparasitas no rebanho bovino antes do período seco.\",\n  \"periodicidade\": \"Semestral\",\n  \"viaAplicacao\": \"Subcutânea\",\n  \"medicamento\": {\n    \"id\": 1\n  }\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_prot_get_all",
+      "parentId": "fld_protocolos",
+      "name": "Listar Protocolos Sanitários",
+      "method": "GET",
+      "url": "{{ _.base_url }}/protocolos",
+      "_type": "request"
+    },
+    {
+      "_id": "req_prot_get_id",
+      "parentId": "fld_protocolos",
+      "name": "Buscar Protocolo por ID",
+      "method": "GET",
+      "url": "{{ _.base_url }}/protocolos/1",
+      "_type": "request"
+    },
+    {
+      "_id": "req_prot_put",
+      "parentId": "fld_protocolos",
+      "name": "Atualizar Protocolo Sanitário",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/protocolos/1",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Vermifugação Estratégica Atualizada\",\n  \"descricao\": \"Aplicação reforçada em novilhas e matrizes antes da estação de monta.\",\n  \"periodicidade\": \"Anual\",\n  \"viaAplicacao\": \"Subcutânea\",\n  \"medicamento\": {\n    \"id\": 1\n  }\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_prot_delete",
+      "parentId": "fld_protocolos",
+      "name": "Deletar Protocolo Sanitário",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/protocolos/1",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ocor_post",
+      "parentId": "fld_ocorrencias",
+      "name": "Cadastrar Ocorrência Sanitária",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ocorrencias",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"brincoAnimal\": \"BR-2048\",\n  \"data\": \"2026-11-26\",\n  \"sintomas\": \"Perda de peso, pelagem arrepiada e alta infestação de carrapatos\",\n  \"observacao\": \"Animal separado no piquete de manejo para acompanhamento veterinário.\",\n  \"status\": \"EM_TRATAMENTO\",\n  \"protocoloSanitario\": {\n    \"id\": 1\n  }\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_ocor_get_all",
+      "parentId": "fld_ocorrencias",
+      "name": "Listar Ocorrências Sanitárias",
+      "method": "GET",
+      "url": "{{ _.base_url }}/ocorrencias",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ocor_get_id",
+      "parentId": "fld_ocorrencias",
+      "name": "Buscar Ocorrência por ID",
+      "method": "GET",
+      "url": "{{ _.base_url }}/ocorrencias/1",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ocor_put",
+      "parentId": "fld_ocorrencias",
+      "name": "Atualizar Ocorrência Sanitária",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/ocorrencias/1",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"brincoAnimal\": \"BR-2048\",\n  \"data\": \"2026-11-26\",\n  \"sintomas\": \"Recuperação completa após aplicação do antiparasitário\",\n  \"observacao\": \"Animal liberado para o lote principal.\",\n  \"status\": \"CONCLUIDA\",\n  \"protocoloSanitario\": {\n    \"id\": 1\n  }\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_ocor_delete",
+      "parentId": "fld_ocorrencias",
+      "name": "Deletar Ocorrência Sanitária",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/ocorrencias/1",
+      "_type": "request"
+    }
+  ]
+}
